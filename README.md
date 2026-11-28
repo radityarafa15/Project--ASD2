@@ -11,8 +11,8 @@ diambil beserta alasannya.
 | Nama | NIM | Tugas |
 | --- | --- | --- |
 | Raditya Rafa Pratama | 255150207111020 | Struktur data dan parser |
-| Joseph Pratama Lase | NIM | Algoritma rekomendasi |
-| Mukhammad Dito Okviansyah Ramdhan Putra | NIM | Main, integrasi, dan testing |
+| Joseph Pratama Lase | 255150201111012 | Algoritma rekomendasi |
+| Mukhammad Dito Okviansyah Ramdhan Putra | 255150200111013 | Main, integrasi, dan testing |
 
 ## Pembagian File
 
