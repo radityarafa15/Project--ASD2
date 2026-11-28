@@ -11,8 +11,14 @@ diambil beserta alasannya.
 | Nama | NIM | Tugas |
 | --- | --- | --- |
 | Raditya Rafa Pratama | 255150207111020 | Struktur data dan parser |
-| Nama Anggota 2 | NIM | Algoritma rekomendasi |
-| Nama Anggota 3 | NIM | Main, integrasi, dan testing |
+| Joseph Pratama Lase | NIM | Algoritma rekomendasi |
+| Mukhammad Dito Okviansyah Ramdhan Putra | NIM | Main, integrasi, dan testing |
+
+## Pembagian File
+
+- **Raditya Rafa Pratama**: `MataKuliah`, `NodeAdj`, `LinkedList`, `HashTable`, `Graf`, `DataMahasiswa`, `PembacaFile`, `TestStrukturData`
+- **Joseph Pratama Lase**: `Rekomendasi`, `MKBelum`, `HasilRekomendasi`
+- **Mukhammad Dito Okviansyah Ramdhan Putra**: `Main`, `TestRekomendasi`, README
 
 ## Struktur Data
 
