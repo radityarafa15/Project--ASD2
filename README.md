@@ -103,24 +103,6 @@ penulisan path. Gunakan `data/matakuliah.csv`, `data/prasyarat.csv`, dan
 `data/mhs_01.txt`. Ekstensi file mahasiswa adalah `.txt`, bukan `/txt`.
 Path relatif tersebut dibaca dari folder kerja program, yaitu folder utama proyek.
 
-### Menjalankan Pengujian di VS Code
-
-1. Buka salah satu file pengujian di folder `src`.
-2. Klik **Run** di atas metode `main()` pada file tersebut.
-3. Periksa hasilnya di panel **Terminal**, lalu ulangi untuk file lainnya:
-
-   | File | Hasil yang diharapkan |
-   | --- | --- |
-   | `TestStrukturData.java` | Jumlah MK 37, jumlah relasi 19, serta contoh prasyarat dan profil mahasiswa. |
-   | `TestLogikaRekomendasi.java` | `Semua uji logika rekomendasi lulus.` |
-   | `TestRekomendasi.java` | `Semua uji integrasi rekomendasi lulus.` |
-
-Pengujian memakai folder `data` secara otomatis. Peringatan semester tidak valid
-pada tes integrasi berasal dari kasus input salah yang sengaja diuji.
-
-Rujukan: [pengaturan Java di VS Code](https://code.visualstudio.com/docs/java/java-tutorial)
-dan [menjalankan Java serta input terminal](https://code.visualstudio.com/docs/java/java-debugging).
-
 `Main` sudah menghubungkan parser ke `Rekomendasi.hitung(graf, mahasiswa)` dan
 menampilkan daftar serta total SKS dari `HasilRekomendasi`. MK yang sudah lulus
 atau tidak ditawarkan pada semester berikutnya tidak masuk kedua daftar.
