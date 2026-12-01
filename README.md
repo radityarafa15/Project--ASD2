@@ -17,7 +17,7 @@ diambil beserta alasannya.
 ## Pembagian File
 
 - **Raditya Rafa Pratama**: `MataKuliah`, `NodeAdj`, `LinkedList`, `HashTable`, `Graf`, `DataMahasiswa`, `PembacaFile`, `TestStrukturData`
-- **Joseph Pratama Lase**: `Rekomendasi`, `MKBelum`, `HasilRekomendasi`
+- **Joseph Pratama Lase**: `Rekomendasi`, `MKBelum`, `HasilRekomendasi`, `TestLogikaRekomendasi`
 - **Mukhammad Dito Okviansyah Ramdhan Putra**: `Main`, `TestRekomendasi`, README
 
 ## Struktur Data
@@ -58,49 +58,93 @@ src/
   Rekomendasi.java       algoritma DFS dan aturan Skripsi
   Main.java              program utama
   TestStrukturData.java  pengujian struktur data dan parser
-  TestRekomendasi.java   pengujian algoritma dan hasil akhir
+  TestLogikaRekomendasi.java  pengujian logika algoritma
+  TestRekomendasi.java   pengujian integrasi Main dan hasil yang dicetak
 data/
   matakuliah.csv, prasyarat.csv, mhs_01.txt, mhs_02.txt, mhs_03.txt
 ```
 
-## Cara Menjalankan
+## Cara Menjalankan di VS Code
 
-Butuh JDK 8 atau lebih baru. Jalankan dari folder utama proyek.
+1. Buka **VS Code**, lalu pilih **File > Open Folder**. Pilih folder utama
+   `Project--ASD2` yang berisi `src`, `data`, dan `README.md`, bukan folder `src` saja.
 
-Kompilasi:
+2. Pastikan **JDK 8 atau lebih baru** sudah terpasang. Buka tab **Extensions**
+   (`Ctrl+Shift+X`), lalu pasang **Extension Pack for Java** dari Microsoft jika
+   dukungan Java belum tersedia.
 
-```
-javac -d out src/*.java
-```
+3. Buka `src/Main.java`, lalu tunggu sampai VS Code selesai memuat proyek Java.
+   Klik **Run** yang muncul di atas metode `main()`. Alternatifnya, klik kanan
+   di dalam editor lalu pilih **Run Java**. VS Code akan mengompilasi dan
+   menjalankan program.
 
-Jika PowerShell menolak `src/*.java`:
+4. Klik panel **Terminal** tempat program berjalan. Pada tiga pertanyaan berikut,
+   langsung tekan **Enter** satu per satu untuk memakai file bawaan:
 
-```
-javac -d out (Get-ChildItem src\*.java).FullName
-```
+   ```text
+   File mata kuliah [data/matakuliah.csv]:
+   File prasyarat [data/prasyarat.csv]:
+   File mahasiswa [data/mhs_01.txt]:
+   ```
 
-Jalankan dengan tiga file sebagai argumen:
+   Tidak perlu mengetik ulang teks di dalam tanda kurung siku. Masukkan jawaban
+   di **Terminal**, karena **Debug Console** tidak menerima input program.
 
-```
-java -cp out Main data/matakuliah.csv data/prasyarat.csv data/mhs_01.txt
-```
+5. Program akan menampilkan semester berikutnya, daftar MK yang bisa diambil,
+   total SKS, serta MK yang belum bisa diambil beserta alasannya. Untuk file bawaan
+   `mhs_01.txt`, hasilnya adalah **11 MK dengan total 30 SKS**.
 
-Atau jalankan tanpa argumen, lalu tekan Enter untuk memakai nilai bawaan:
+6. Untuk mencoba mahasiswa lain, jalankan kembali `Main.java`. Tekan Enter pada
+   pertanyaan pertama dan kedua, lalu ketik `data/mhs_02.txt` atau `data/mhs_03.txt`
+   pada pertanyaan file mahasiswa, kemudian tekan Enter.
 
-```
-java -cp out Main
-```
+Jika muncul error **file tidak ditemukan**, periksa lokasi folder proyek dan
+penulisan path. Gunakan `data/matakuliah.csv`, `data/prasyarat.csv`, dan
+`data/mhs_01.txt`. Ekstensi file mahasiswa adalah `.txt`, bukan `/txt`.
+Path relatif tersebut dibaca dari folder kerja program, yaitu folder utama proyek.
 
-Pengujian:
+### Menjalankan Pengujian di VS Code
 
-```
-java -cp out TestStrukturData data/
-java -cp out TestRekomendasi data/
-```
+1. Buka salah satu file pengujian di folder `src`.
+2. Klik **Run** di atas metode `main()` pada file tersebut.
+3. Periksa hasilnya di panel **Terminal**, lalu ulangi untuk file lainnya:
+
+   | File | Hasil yang diharapkan |
+   | --- | --- |
+   | `TestStrukturData.java` | Jumlah MK 37, jumlah relasi 19, serta contoh prasyarat dan profil mahasiswa. |
+   | `TestLogikaRekomendasi.java` | `Semua uji logika rekomendasi lulus.` |
+   | `TestRekomendasi.java` | `Semua uji integrasi rekomendasi lulus.` |
+
+Pengujian memakai folder `data` secara otomatis. Peringatan semester tidak valid
+pada tes integrasi berasal dari kasus input salah yang sengaja diuji.
+
+Rujukan: [pengaturan Java di VS Code](https://code.visualstudio.com/docs/java/java-tutorial)
+dan [menjalankan Java serta input terminal](https://code.visualstudio.com/docs/java/java-debugging).
+
+`Main` sudah menghubungkan parser ke `Rekomendasi.hitung(graf, mahasiswa)` dan
+menampilkan daftar serta total SKS dari `HasilRekomendasi`. MK yang sudah lulus
+atau tidak ditawarkan pada semester berikutnya tidak masuk kedua daftar.
+
+`TestRekomendasi` memeriksa hasil yang benar-benar dicetak Main untuk ketiga data
+mahasiswa, input interaktif dan bawaan, file gagal dibaca, semester tidak valid,
+graf kosong, penanganan siklus, Skripsi, dan tampilan ketika semua MK sudah lulus.
+
+| Input | Total MK yang bisa diambil | Total SKS |
+| --- | --- | --- |
+| mhs_01.txt | 11 | 30 |
+| mhs_02.txt | 4 | 12 |
+| mhs_03.txt | 8 | 22 |
+
+Total SKS adalah jumlah seluruh MK yang memenuhi syarat, tanpa pembatasan beban SKS.
+Program keluar dengan status 0 jika berhasil dan 1 jika input atau perhitungan gagal.
+Parser tetap dapat memberi peringatan dan melewati baris yang tidak valid.
 
 ## Contoh Output (mhs_01.txt)
 
 ```
+Data input berhasil dibaca.
+Jumlah MK: 37, jumlah relasi: 19
+MK lulus: 7
 Semester berikutnya: genap
 
 Daftar MK yang bisa diambil:
